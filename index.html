@@ -1083,6 +1083,7 @@
       styleFilter: 'All',
       keepFret12: true,
       labelMode: 'intervals',
+      cardLabelMode: { 1: 'intervals', 2: 'intervals' },
       pair: null,
       fallbackMsg: '',
       reveal: { 1: false, 2: false },
@@ -1228,6 +1229,7 @@
           };
         }
         state.reveal = { 1: false, 2: false };
+      state.cardLabelMode = { 1: state.labelMode, 2: state.labelMode };
         renderFilterUI();
         renderTrainer();
         return;
@@ -1278,6 +1280,7 @@
       }
 
       state.reveal = { 1: false, 2: false };
+      state.cardLabelMode = { 1: state.labelMode, 2: state.labelMode };
       renderFilterUI();
       renderTrainer();
     }
@@ -1389,6 +1392,7 @@
 
     function renderChordCardHTML(inst, slotNum, isRevealed) {
       const diff = DIFF_MAP[inst.voicing.diff] || DIFF_MAP.intermediate;
+      const slotLabelMode = state.cardLabelMode[slotNum] || state.labelMode;
       const otherFams = VOICINGS.filter(v => v.quality === inst.quality.id);
       const famChips = otherFams.map(v => {
         const active = v.family === inst.family;
@@ -1442,8 +1446,15 @@
         ${isRevealed ? `
           <div class="chord-reveal space-y-3.5 pt-2 border-t border-[#242934]">
             <div class="flex flex-col sm:flex-row items-center gap-4">
-              <div class="diagram-card p-3 shrink-0 w-full sm:w-[228px]">
-                ${renderChordDiagramSVG(inst, state.labelMode)}
+              <div class="diagram-card p-3 shrink-0 w-full sm:w-[228px] space-y-2">
+                <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[#e5e0d5]">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Labels</span>
+                  <button type="button" data-action="toggle-label" data-slot="${slotNum}" title="Toggle Intervals / Notes for Chord ${slotNum}"
+                    class="pill-btn px-2.5 py-0.5 rounded-md text-[10px] font-bold border bg-[#1e232e] hover:bg-[#2c3342] text-[#f5f1eb] border-[#333b4c]">
+                    ${slotLabelMode === 'notes' ? 'Notes ⇄' : 'Intervals ⇄'}
+                  </button>
+                </div>
+                ${renderChordDiagramSVG(inst, slotLabelMode)}
               </div>
               <div class="flex-1 w-full space-y-2.5 text-xs">
                 <div class="grid grid-cols-2 gap-2">
@@ -1472,7 +1483,7 @@
                 <span class="text-[10px] font-semibold uppercase tracking-wider text-[#9ca3af]">Neck Locator (Frets 0–15)</span>
                 <span class="text-[10px] text-[#6b7280]">Amber square = Root</span>
               </div>
-              ${renderNeckLocatorSVG(inst, state.labelMode)}
+              ${renderNeckLocatorSVG(inst, slotLabelMode)}
             </div>
           </div>
         ` : `
@@ -1501,6 +1512,13 @@
 
       [c1, c2].forEach(card => {
         bindNoteDots(card);
+        card.querySelectorAll('[data-action="toggle-label"]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const slot = parseInt(btn.dataset.slot, 10);
+            state.cardLabelMode[slot] = state.cardLabelMode[slot] === 'notes' ? 'intervals' : 'notes';
+            renderTrainer();
+          });
+        });
         card.querySelectorAll('[data-action="toggle-reveal"]').forEach(btn => {
           btn.addEventListener('click', () => {
             const slot = parseInt(btn.dataset.slot, 10);
@@ -1678,6 +1696,7 @@
       document.querySelectorAll('#labelModeSelector button').forEach(btn => {
         btn.addEventListener('click', () => {
           state.labelMode = btn.dataset.label;
+          state.cardLabelMode = { 1: state.labelMode, 2: state.labelMode };
           renderFilterUI();
           renderTrainer();
         });
