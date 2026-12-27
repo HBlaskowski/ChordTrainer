@@ -946,7 +946,7 @@
     // =========================================================================
     function renderChordDiagramSVG(inst, labelMode) {
       const rows = Math.max(4, inst.windowRows);
-      const padL = 34, padR = 22, padT = 36, padB = 26;
+      const padL = 34, padR = 22, padT = 38, padB = 26;
       const strGap = 28, fretGap = 32;
       const gridW = strGap * 5, gridH = fretGap * rows;
       const W = padL + gridW + padR, H = padT + gridH + padB;
@@ -988,7 +988,15 @@
           svg += `<text x="${x}" y="${padT - 13}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">X?</text>`;
         }
         if (st.fret === 0 && inst.isOpen) {
-          svg += `<circle cx="${x}" cy="${padT - 16}" r="5.5" fill="none" stroke="${st.isRoot ? '#c97d28' : '#1b1e26'}" stroke-width="2"/>`;
+          const y = padT - 17;
+          const lbl = labelMode === 'notes' ? st.note : st.interval;
+          const stroke = st.isRoot ? '#c97d28' : '#1b1e26';
+          const textColor = st.isRoot ? '#92400e' : '#181b22';
+          const fontSize = lbl.length >= 3 ? '7.5' : (lbl.length === 2 ? '8.5' : '9.5');
+          svg += `<g class="fret-note-dot" data-midi="${st.midi}" title="Play ${st.note}">`;
+          if (st.isRoot) svg += `<rect x="${x - 10}" y="${y - 10}" width="20" height="20" rx="4" fill="#ffffff" stroke="${stroke}" stroke-width="2"/>`;
+          else svg += `<circle cx="${x}" cy="${y}" r="9.8" fill="#ffffff" stroke="${stroke}" stroke-width="2"/>`;
+          svg += `<text x="${x}" y="${y + 3.3}" text-anchor="middle" font-size="${fontSize}" font-weight="800" fill="${textColor}">${lbl}</text></g>`;
           return;
         }
         if (st.fret >= inst.windowStart && st.fret <= inst.windowStart + rows - 1) {
