@@ -372,7 +372,7 @@
         </div>
         <div>
           <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[#f5f1eb] leading-tight">FretPair</h1>
-          <p class="text-xs sm:text-sm text-[#9ca3af]">6-Family Guitar Chord Trainer &middot; PDF Core + Bonus + Real Fake Book</p>
+          <p class="text-xs sm:text-sm text-[#9ca3af]">6 Family Chord Trainer</p>
         </div>
       </div>
 
@@ -475,7 +475,7 @@
         </div>
 
         <!-- 3. General Practice Settings -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-[#262b36]">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#262b36]">
           <div class="bg-[#13161d] border border-[#252a35] rounded-xl p-3.5 space-y-2">
             <label for="styleFilter" class="block text-[11px] font-semibold uppercase tracking-wider text-[#9ca3af]">Musical Style</label>
             <select id="styleFilter"
@@ -489,14 +489,6 @@
               <option value="Classical">Classical</option>
               <option value="Flamenco / Modal">Flamenco / Modal</option>
             </select>
-          </div>
-
-          <div class="bg-[#13161d] border border-[#252a35] rounded-xl p-3.5 space-y-2">
-            <span class="block text-[11px] font-semibold uppercase tracking-wider text-[#9ca3af]">Diagram Labels</span>
-            <div class="inline-flex w-full bg-[#1a1e27] border border-[#2a2f3b] rounded-lg p-0.5" id="labelModeSelector">
-              <button data-label="intervals" type="button" class="pill-btn flex-1 px-2.5 py-1.5 rounded-md text-xs font-semibold">Intervals</button>
-              <button data-label="notes" type="button" class="pill-btn flex-1 px-2.5 py-1.5 rounded-md text-xs font-semibold">Notes</button>
-            </div>
           </div>
 
           <label class="bg-[#13161d] border border-[#252a35] rounded-xl p-3.5 flex items-center justify-between gap-3 cursor-pointer select-none">
@@ -1365,12 +1357,6 @@
         });
       }
 
-      // Diagram label buttons
-      document.querySelectorAll('#labelModeSelector button').forEach(btn => {
-        const active = btn.dataset.label === state.labelMode;
-        btn.className = `pill-btn flex-1 px-2.5 py-1.5 rounded-md text-xs font-semibold ${active ? 'bg-[#2e3545] text-white' : 'text-[#9ca3af] hover:text-white'}`;
-      });
-
       updateFilterSummary();
     }
 
@@ -1409,10 +1395,7 @@
         : (slotNum === 2 && inst.isClosestMatch
             ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#e09f50]/15 text-[#f0bb74] border border-[#e09f50]/30">Closest: ${inst.family}-family &middot; ${inst.shiftLabel || 'same area'}</span>`
             : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#e09f50]/15 text-[#f0bb74] border border-[#e09f50]/30">${inst.family}-family</span>`);
-      const chord2Hint = state.tier === 'beginner' ? 'open position at nut' : 'find the closest';
-      const promptLine = hideFam
-        ? `Prompt: Play <strong class="text-[#f5f1eb]">${inst.displayName}</strong> &mdash; <strong class="text-[#f0bb74]">your choice of family</strong> (${chord2Hint}) &middot; <span class="text-[#d1d5db] font-medium">${inst.quality.formula}</span>`
-        : `Prompt: Play <strong class="text-[#f5f1eb]">${inst.displayName}</strong> using the <strong class="text-[#f0bb74]">${inst.family}-family</strong> &middot; <span class="text-[#d1d5db] font-medium">${inst.quality.formula}</span>`;
+      const promptLine = `Notes: <span class="text-[#d1d5db] font-medium">${inst.quality.formula}</span>`;
 
       return `
         <div class="space-y-1">
@@ -1423,7 +1406,7 @@
             ${isRevealed && inst.isOpen && !inst.barre ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-500/15 text-emerald-300 border-emerald-500/30">Open &middot; No Barre</span>` : ''}
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-            ${inst.displayName}${inst.displayName !== inst.symbol ? ` <span class="text-[#e09f50] font-bold text-xl ml-1">${inst.symbol}</span>` : ''}
+            ${inst.displayName}${slotNum === 1 ? ` <span class="text-[#f0bb74]">Using the ${inst.family} family</span>` : ''}
           </h2>
           <p class="text-xs sm:text-sm text-[#a8b0be]">${promptLine}</p>
         </div>
@@ -1447,14 +1430,13 @@
           <div class="chord-reveal space-y-3.5 pt-2 border-t border-[#242934]">
             <div class="flex flex-col sm:flex-row items-center gap-4">
               <div class="diagram-card p-3 shrink-0 w-full sm:w-[228px] space-y-2">
-                <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[#e5e0d5]">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Labels</span>
-                  <button type="button" data-action="toggle-label" data-slot="${slotNum}" title="Toggle Intervals / Notes for Chord ${slotNum}"
-                    class="pill-btn px-2.5 py-0.5 rounded-md text-[10px] font-bold border bg-[#1e232e] hover:bg-[#2c3342] text-[#f5f1eb] border-[#333b4c]">
-                    ${slotLabelMode === 'notes' ? 'Notes ⇄' : 'Intervals ⇄'}
-                  </button>
-                </div>
                 ${renderChordDiagramSVG(inst, slotLabelMode)}
+                <div class="inline-flex w-full bg-[#1a1e27] border border-[#2a2f3b] rounded-md p-0.5" data-label-toggle="${slotNum}">
+                  <button type="button" data-set-label="intervals" data-slot="${slotNum}"
+                    class="pill-btn flex-1 px-2 py-1 rounded text-[10px] font-semibold ${slotLabelMode === 'intervals' ? 'bg-[#e09f50] text-[#111318]' : 'text-[#9ca3af] hover:text-white'}">Intervals</button>
+                  <button type="button" data-set-label="notes" data-slot="${slotNum}"
+                    class="pill-btn flex-1 px-2 py-1 rounded text-[10px] font-semibold ${slotLabelMode === 'notes' ? 'bg-[#e09f50] text-[#111318]' : 'text-[#9ca3af] hover:text-white'}">Notes</button>
+                </div>
               </div>
               <div class="flex-1 w-full space-y-2.5 text-xs">
                 <div class="grid grid-cols-2 gap-2">
@@ -1512,10 +1494,10 @@
 
       [c1, c2].forEach(card => {
         bindNoteDots(card);
-        card.querySelectorAll('[data-action="toggle-label"]').forEach(btn => {
+        card.querySelectorAll('[data-set-label]').forEach(btn => {
           btn.addEventListener('click', () => {
             const slot = parseInt(btn.dataset.slot, 10);
-            state.cardLabelMode[slot] = state.cardLabelMode[slot] === 'notes' ? 'intervals' : 'notes';
+            state.cardLabelMode[slot] = btn.dataset.setLabel;
             renderTrainer();
           });
         });
@@ -1692,14 +1674,6 @@
         state.keepFret12 = e.target.checked;
         updateFilterSummary();
         generateNewPair();
-      });
-      document.querySelectorAll('#labelModeSelector button').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.labelMode = btn.dataset.label;
-          state.cardLabelMode = { 1: state.labelMode, 2: state.labelMode };
-          renderFilterUI();
-          renderTrainer();
-        });
       });
       document.querySelectorAll('#refFilterSelector button').forEach(btn => {
         btn.addEventListener('click', () => { state.refFilter = btn.dataset.ref; renderReferenceMatrix(); });
