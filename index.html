@@ -456,8 +456,14 @@
           <span id="filterSummaryText" class="text-xs text-[#f0bb74] font-semibold">Chord 1 pool: 76 voicings</span>
         </div>
 
-        <!-- 1. Chord Families Multi-Select -->
+        <!-- 1. Four Clear Chord-Set Tiers (Strictly Enforced for BOTH Chords) -->
         <div class="space-y-2">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-[#9ca3af]">Chord Set / Level (Strictly Enforced for Chord 1 &amp; Chord 2)</span>
+          <div id="tierSelector" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- 2. Chord Families Multi-Select -->
+        <div class="space-y-2 pt-2 border-t border-[#262b36]">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-[#9ca3af]">Chord Families (Chord 1 — Pick 1 to 6)</span>
             <div class="flex gap-3 text-xs">
@@ -466,12 +472,6 @@
             </div>
           </div>
           <div id="familyFilterChips" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <!-- 2. Four Clear Chord-Set Tiers (Strictly Enforced for BOTH Chords) -->
-        <div class="space-y-2 pt-2 border-t border-[#262b36]">
-          <span class="block text-xs font-semibold uppercase tracking-wider text-[#9ca3af]">Chord Set / Level (Strictly Enforced for Chord 1 &amp; Chord 2)</span>
-          <div id="tierSelector" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
         </div>
 
         <!-- 3. General Practice Settings -->
